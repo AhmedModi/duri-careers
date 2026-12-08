@@ -38,7 +38,7 @@ ul{padding-left:18px;margin:8px 0}li{margin:4px 0}
 .up{font-size:10px;background:#d9f2e0;color:#17613a;border-radius:99px;padding:1px 7px;margin-left:4px;vertical-align:middle}
 .fun{display:grid;grid-template-columns:78px 1fr 40px;gap:8px;align-items:center;font-size:13px;margin:6px 0}.fun div{height:20px;border-radius:6px;background:linear-gradient(90deg,var(--ac),var(--gold));margin:auto}.fun b{text-align:right}
 .row{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:14px}.row:last-child{border:0}.row>b{text-align:right}
-.pill{font-size:11px;font-weight:600;padding:2px 10px;border-radius:99px;background:var(--line);color:var(--mut);white-space:nowrap}.pill.ok{background:#d9f2e0;color:#17613a}.pill.go{background:#fff0c9;color:#7a5a00}
+.pill{font-size:11px;font-weight:600;padding:2px 10px;border-radius:99px;background:var(--line);color:var(--mut);white-space:nowrap}.pill.ok{background:#d9f2e0;color:#17613a}.pill.go{background:#F4EAD0;color:#6B5320;border:1px solid #D6B879}.row>.pill{align-self:center;flex:none;height:auto;line-height:1.4;padding:3px 10px;font-size:11px;letter-spacing:.05em;text-transform:uppercase}.row>div{min-width:0}
 .steps{display:flex;gap:6px;margin:4px 0 12px}.steps i{flex:1;height:5px;border-radius:9px;background:var(--line)}.steps i.d{background:var(--ac)}
 .opt{text-align:left;background:var(--card);color:var(--ink);border:1.5px solid var(--line);font-weight:500;display:flex;gap:12px;align-items:center;padding:14px}
 .opt u{flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--line);text-decoration:none;font-size:12px;display:grid;place-items:center;color:var(--mut)}
@@ -108,7 +108,7 @@ function reducer(s,a){switch(a.t){
  case'RESP':var o=Object.assign({},s,{resp:a.v});if(a.v==='yes'){o.stage=7;o.date=s.date||new Date().toISOString()}return o;
  case'RESET':return JSON.parse(JSON.stringify(init));}return s}
 function dispatch(a,quiet){S=reducer(S,a);try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(!quiet)render()}
-var FORM=[['Personal details',[['name','Full name','text',1,'Your full name'],['pref','Preferred name','text',0,'What should we call you?'],['avail','Current availability','select',0,['Immediately','After coffee','Weekends only','Depends who’s asking']],['colour','Favourite colour','text',0,'e.g. Emerald green'],['meal','Favourite meal','text',0,'e.g. Sunday roast']]],
+var FORM=[['Personal details',[['name','Full name','text',1,'Your full name'],['pref','Preferred name','text',0,'What should we call you?'],['avail','Current availability','select',0,['Immediately','After coffee','Weekends only','Depends who’s asking']],['colour','Favourite colour','text',0,'e.g. Emerald green'],['meal','Favourite meal','text',0,'Bread']]],
 ['Experience & personality',[['free','What do you enjoy doing in your free time?','area',0],['happy','What makes you genuinely happy?','area',0],['friends','How would your friends describe you?','area',0],['fact','What is one interesting thing about you?','area',0]]],
 ['Statement of interest',[['date','What’s your ideal date?','area',0],['affection','How do you prefer to receive affection?','area',0],['why','Why do you think you would be a good fit for this position?','area',0]]]];
 var Q=[['How do you handle a colleague who occasionally makes terrible jokes?',['Groan loudly, then laugh anyway','Offer constructive feedback (and a better joke)','Smile politely and survive','Secretly quote them later']],
